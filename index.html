@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Qué Comemos Hoy - Estilo Rayo</title>
+    <title>Qué Comemos Hoy - Estilo Rayo V2</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,12 +11,19 @@
 
     <style>
         :root {
-            /* Paleta de Colores inspirada en la imagen */
-            --bg-pink: #FFD6D6;      /* Fondo general */
-            --card-cream: #FFFDF5;   /* Fondo del contenedor principal */
-            --accent-red: #D64545;   /* Botones principales */
-            --accent-yellow: #FAE0A8; /* Tarjeta comida */
-            --accent-blue: #AECebF;   /* Tarjeta cena */
+            --bg-pink: #FFD6D6;      
+            --card-cream: #FFFDF5;   
+            --title-pink: #FFC0C0;   /* Un rosa un poco más intenso para el bloque del título */
+            --accent-red: #D64545;   
+            
+            /* Colores Comida (Amarillo) */
+            --lunch-light: #FAE0A8;
+            --lunch-dark: #EAC875;   /* Tono más oscuro para la base */
+            
+            /* Colores Cena (Azul/Verde) */
+            --dinner-light: #AECebF;
+            --dinner-dark: #8FB8A5;  /* Tono más oscuro para la base */
+
             --text-dark: #4A3B3B;
             --text-soft: #8C7A7A;
         }
@@ -35,209 +42,206 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 20px;
+            padding: 15px; /* Menos padding externo */
         }
 
-        /* El contenedor principal (La hoja crema) */
         .main-container {
             background-color: var(--card-cream);
             width: 100%;
             max-width: 900px;
-            border-radius: 40px;
-            padding: 60px 40px;
-            box-shadow: 0 10px 30px rgba(168, 80, 80, 0.1);
+            border-radius: 30px;
+            padding: 20px; /* Mucho menos padding interno para ajustar a bordes */
+            /* Sin sombra */
+            box-shadow: none; 
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
         }
 
-        h1, h2, h3 {
-            font-family: 'Fraunces', serif;
-            color: var(--text-dark);
+        /* --- BLOQUE DE TÍTULO --- */
+        .title-block {
+            background-color: var(--title-pink);
+            border-radius: 20px;
+            padding: 40px 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
         }
 
         h1 {
+            font-family: 'Fraunces', serif;
             font-size: 3.5rem;
-            text-align: center;
-            margin-bottom: 10px;
-            color: #D15050; /* Un rojo más rosado como el logo Rayo */
+            color: #D15050; 
             font-weight: 800;
             letter-spacing: -1px;
+            line-height: 1;
+            margin-bottom: 10px;
         }
 
         .subtitle {
-            text-align: center;
-            color: var(--text-soft);
-            margin-bottom: 60px;
-            font-size: 1.1rem;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text-dark);
+            font-size: 1rem;
+            opacity: 0.8;
         }
 
-        /* --- PRIMERA PARTE: LOS SELECTORES --- */
+        /* --- GRID DE TARJETAS (Comida / Cena) --- */
         .selector-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 30px;
-            margin-bottom: 40px;
+            gap: 20px;
         }
 
-        .card {
-            border-radius: 30px;
-            padding: 40px;
+        /* Estilo base de la tarjeta interactiva */
+        .action-card {
+            border-radius: 20px;
+            overflow: hidden; /* Para que los hijos no se salgan del borde redondeado */
             display: flex;
             flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 300px;
-            text-align: center;
-            transition: transform 0.3s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-        }
-
-        .card.lunch { background-color: var(--accent-yellow); }
-        .card.dinner { background-color: var(--accent-blue); }
-
-        .btn-action {
-            background-color: var(--accent-red);
-            color: white;
-            border: none;
-            padding: 15px 35px;
-            border-radius: 50px;
-            font-family: 'Fraunces', serif;
-            font-size: 1.2rem;
+            min-height: 320px;
             cursor: pointer;
-            transition: transform 0.2s, background-color 0.2s;
-            box-shadow: 0 4px 15px rgba(214, 69, 69, 0.3);
-            margin-bottom: 20px;
+            transition: transform 0.2s ease;
+            /* Sin sombra */
         }
 
-        .btn-action:hover {
-            transform: scale(1.05);
-            background-color: #C13535;
+        .action-card:hover {
+            transform: scale(0.98); /* Efecto sutil de presionar al pasar el mouse */
         }
 
-        .btn-action:active {
-            transform: scale(0.95);
+        .action-card:active {
+            transform: scale(0.96);
         }
 
-        .dish-display {
-            font-family: 'Fraunces', serif;
-            font-size: 2rem;
-            min-height: 3rem; /* Espacio reservado */
+        /* Partes de la tarjeta */
+        .card-top {
+            height: 35%; /* 1/3 aprox */
             display: flex;
             align-items: center;
             justify-content: center;
-            opacity: 0;
-            transform: translateY(10px);
-            transition: all 0.5s ease;
-            line-height: 1.2;
+            padding: 20px;
+            font-family: 'Fraunces', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            text-align: center;
+            line-height: 1.1;
         }
 
-        .dish-display.visible {
+        .card-bottom {
+            height: 65%; /* 2/3 aprox */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: 'Fraunces', serif;
+            font-size: 2.2rem; /* Plato más grande */
+            color: var(--text-dark);
+            text-align: center;
+            line-height: 1.1;
+            word-wrap: break-word; /* Si el plato es larguísimo */
+        }
+
+        /* Colores específicos */
+        .lunch .card-top { background-color: var(--lunch-light); }
+        .lunch .card-bottom { background-color: var(--lunch-dark); }
+
+        .dinner .card-top { background-color: var(--dinner-light); }
+        .dinner .card-bottom { background-color: var(--dinner-dark); }
+
+        /* Animación del texto del plato */
+        .dish-text {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.4s ease-out;
+        }
+        .dish-text.visible {
             opacity: 1;
             transform: translateY(0);
         }
 
-        /* --- ESPACIADOR VISUAL GRANDE --- */
+
+        /* --- ESPACIADOR --- */
         .spacer {
-            height: 120px;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        
-        /* Línea decorativa opcional en el espacio */
-        .divider {
-            height: 6px;
-            width: 100px;
-            background-color: #F0E0E0;
-            border-radius: 10px;
+            height: 60px; /* Reducido un poco para ajustar mejor */
         }
 
-        /* --- SEGUNDA PARTE: INPUTS --- */
+
+        /* --- SECCIÓN DE INPUTS --- */
         .input-section {
-            text-align: center;
+            padding: 20px;
+            background-color: #fff; /* Opcional: fondo blanco sutil para diferenciar zona de edición */
+            border-radius: 20px;
+            border: 2px dashed #E0E0E0; /* Estilo retro de "zona de corte" */
         }
 
         .input-section h2 {
-            font-size: 2.5rem;
-            margin-bottom: 40px;
-            color: #D9534F;
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--accent-red);
         }
 
         .input-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 40px;
+            gap: 20px;
         }
 
         .input-group {
             display: flex;
             flex-direction: column;
-            align-items: center;
         }
 
         .input-group label {
             font-weight: 600;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
             color: var(--text-soft);
             text-transform: uppercase;
             letter-spacing: 1px;
-            font-size: 0.8rem;
+            font-size: 0.75rem;
+            text-align: center;
         }
 
-        /* El input auto-ajustable */
-        .auto-input-wrapper {
-            position: relative;
-            min-width: 200px;
-            max-width: 100%;
-            display: inline-grid;
-            padding: 5px;
-        }
-
-        .auto-input-wrapper::after {
-            content: attr(data-value) " ";
-            visibility: hidden;
-            white-space: pre;
-            font-family: 'Fraunces', serif;
-            font-size: 1.5rem;
-            padding: 15px 30px;
-            grid-area: 1 / 1;
-        }
-
-        .input-retro {
-            grid-area: 1 / 1;
+        /* TextArea auto-ajustable */
+        .retro-textarea {
             width: 100%;
-            background: #fff;
+            background: var(--card-cream);
             border: 2px solid #EEE;
-            padding: 15px 30px;
-            border-radius: 50px;
+            padding: 15px;
+            border-radius: 20px;
             font-family: 'Fraunces', serif;
-            font-size: 1.5rem;
+            font-size: 1.3rem;
             color: var(--text-dark);
             outline: none;
             text-align: center;
-            transition: border-color 0.3s, box-shadow 0.3s;
+            resize: none; /* Quitamos el tirador manual */
+            overflow: hidden; /* Ocultamos scrollbar */
+            min-height: 60px;
+            transition: border-color 0.3s;
+            line-height: 1.3;
         }
 
-        .input-retro:focus {
+        .retro-textarea:focus {
             border-color: var(--accent-red);
-            box-shadow: 0 0 0 4px rgba(214, 69, 69, 0.1);
+            background-color: #fff;
         }
-        
+
         .input-hint {
-            margin-top: 10px;
-            font-size: 0.8rem;
-            color: #aaa;
+            margin-top: 8px;
+            font-size: 0.7rem;
+            color: #bbb;
+            text-align: center;
             opacity: 0;
             transition: opacity 0.3s;
         }
-
-        .input-retro:focus + .input-hint {
+        
+        .retro-textarea:focus + .input-hint {
             opacity: 1;
         }
 
-        /* Notificación "Toast" */
+        /* Toast Notification */
         .toast {
             position: fixed;
             bottom: 30px;
@@ -247,153 +251,153 @@
             color: white;
             padding: 12px 24px;
             border-radius: 30px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             z-index: 100;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-size: 0.9rem;
         }
-        
         .toast.show {
             transform: translateX(-50%) translateY(0);
         }
 
         /* --- RESPONSIVE --- */
         @media (max-width: 768px) {
-            .main-container {
-                padding: 30px 20px;
-            }
-            
             h1 { font-size: 2.5rem; }
-            
             .selector-grid, .input-grid {
-                grid-template-columns: 1fr; /* Apilar en vertical */
-                gap: 20px;
+                grid-template-columns: 1fr;
             }
-
-            .spacer { height: 60px; }
-            
-            .card { min-height: 250px; }
+            .action-card { min-height: 250px; }
         }
     </style>
 </head>
 <body>
 
     <div class="main-container">
-        <h1>Qué cenamos  hoy</h1>
-        <p class="subtitle"></p>
+        
+        <div class="title-block">
+            <h1>Rayo Menu</h1>
+            <p class="subtitle">¿Qué vamos a comer hoy?</p>
+        </div>
 
         <div class="selector-grid">
-            <div class="card lunch">
-                <button class="btn-action" onclick="pickLunch()">Qué comemos hoy</button>
-                <div id="lunchResult" class="dish-display"></div>
+            
+            <div class="action-card lunch" onclick="pickLunch()">
+                <div class="card-top">
+                    Qué comemos hoy
+                </div>
+                <div class="card-bottom">
+                    <span id="lunchResult" class="dish-text">?</span>
+                </div>
             </div>
 
-            <div class="card dinner">
-                <button class="btn-action" onclick="pickDinner()">Qué cenamos hoy</button>
-                <div id="dinnerResult" class="dish-display"></div>
+            <div class="action-card dinner" onclick="pickDinner()">
+                <div class="card-top">
+                    Qué cenamos hoy
+                </div>
+                <div class="card-bottom">
+                    <span id="dinnerResult" class="dish-text">?</span>
+                </div>
             </div>
+
         </div>
 
-        <div class="spacer">
-            <div class="divider"></div>
-        </div>
+        <div class="spacer"></div>
 
         <div class="input-section">
-            <h2>El menú</h2>
-            
+            <h2>Añadir Platos</h2>
             <div class="input-grid">
+                
                 <div class="input-group">
-                    <label>Añadir Comida Nueva</label>
-                    <div class="auto-input-wrapper" data-value="">
-                        <input type="text" 
-                               class="input-retro" 
-                               placeholder="Escribe aquí..." 
-                               oninput="handleInput(this)"
-                               onkeypress="handleEnter(event, this, 'lunch')">
-                        <div class="input-hint">Presiona Enter para guardar</div>
-                    </div>
+                    <label>Nueva Comida</label>
+                    <textarea 
+                        class="retro-textarea" 
+                        placeholder="Escribe..." 
+                        rows="1"
+                        oninput="autoResize(this)"
+                        onkeypress="handleEnter(event, this, 'lunch')"></textarea>
+                    <div class="input-hint">Enter para guardar</div>
                 </div>
 
                 <div class="input-group">
-                    <label>Añadir Cena Nueva</label>
-                    <div class="auto-input-wrapper" data-value="">
-                        <input type="text" 
-                               class="input-retro" 
-                               placeholder="Escribe aquí..." 
-                               oninput="handleInput(this)"
-                               onkeypress="handleEnter(event, this, 'dinner')">
-                        <div class="input-hint">Presiona Enter para guardar</div>
-                    </div>
+                    <label>Nueva Cena</label>
+                    <textarea 
+                        class="retro-textarea" 
+                        placeholder="Escribe..." 
+                        rows="1"
+                        oninput="autoResize(this)"
+                        onkeypress="handleEnter(event, this, 'dinner')"></textarea>
+                    <div class="input-hint">Enter para guardar</div>
                 </div>
+
             </div>
         </div>
+
     </div>
 
-    <div id="toast" class="toast">Plato añadido correctamente</div>
+    <div id="toast" class="toast">Plato añadido</div>
 
     <script>
-        // --- DATOS INICIALES ---
+        // --- DATOS ---
         let lunches = ["Pasta Carbonara", "Lentejas", "Ensalada César", "Arroz a la cubana", "Pollo al horno"];
         let dinners = ["Tortilla francesa", "Sopa de fideos", "Sandwich mixto", "Pescado a la plancha", "Yogur con frutas"];
 
-        // --- LÓGICA DE SELECCIÓN ALEATORIA ---
+        // --- LÓGICA TARJETAS ---
         function pickLunch() {
-            const resultDiv = document.getElementById('lunchResult');
-            // Efecto visual simple de "pensando"
-            resultDiv.classList.remove('visible');
+            const resultSpan = document.getElementById('lunchResult');
+            resultSpan.classList.remove('visible');
             
+            // Simular un pequeño retardo para sensación de "cambio"
             setTimeout(() => {
                 const randomDish = lunches[Math.floor(Math.random() * lunches.length)];
-                resultDiv.innerText = randomDish;
-                resultDiv.classList.add('visible');
-            }, 200);
+                resultSpan.innerText = randomDish;
+                resultSpan.classList.add('visible');
+            }, 150);
         }
 
         function pickDinner() {
-            const resultDiv = document.getElementById('dinnerResult');
-            resultDiv.classList.remove('visible');
+            const resultSpan = document.getElementById('dinnerResult');
+            resultSpan.classList.remove('visible');
             
             setTimeout(() => {
                 const randomDish = dinners[Math.floor(Math.random() * dinners.length)];
-                resultDiv.innerText = randomDish;
-                resultDiv.classList.add('visible');
-            }, 200);
+                resultSpan.innerText = randomDish;
+                resultSpan.classList.add('visible');
+            }, 150);
         }
 
-        // --- LÓGICA DE INPUT AUTO-AJUSTABLE ---
-        function handleInput(input) {
-            // Actualizamos el atributo data-value del padre para que el CSS
-            // ajuste el ancho basado en el contenido invisible
-            input.parentElement.setAttribute('data-value', input.value);
+        // --- LÓGICA AUTO-RESIZE INPUTS ---
+        function autoResize(textarea) {
+            // Resetear altura para calcular correctamente si borramos texto
+            textarea.style.height = 'auto';
+            // Ajustar a la altura del contenido (scrollHeight)
+            textarea.style.height = textarea.scrollHeight + 'px';
         }
 
-        // --- LÓGICA DE AÑADIR PLATO (ENTER) ---
-        function handleEnter(event, input, type) {
-            if (event.key === 'Enter' && input.value.trim() !== "") {
-                const newDish = input.value.trim();
+        // --- GUARDAR DATO ---
+        function handleEnter(event, textarea, type) {
+            if (event.key === 'Enter') {
+                event.preventDefault(); // Evitar salto de línea real
                 
-                if (type === 'lunch') {
-                    lunches.push(newDish);
-                } else {
-                    dinners.push(newDish);
+                if (textarea.value.trim() !== "") {
+                    const newDish = textarea.value.trim();
+                    
+                    if (type === 'lunch') lunches.push(newDish);
+                    else dinners.push(newDish);
+
+                    showToast(`¡${newDish} guardado!`);
+                    
+                    // Limpiar y resetear altura
+                    textarea.value = "";
+                    textarea.style.height = 'auto';
+                    textarea.blur();
                 }
-
-                // Feedback visual
-                showToast(`¡${newDish} añadido a ${type === 'lunch' ? 'comidas' : 'cenas'}!`);
-                
-                // Limpiar input
-                input.value = "";
-                input.parentElement.setAttribute('data-value', ""); // Reset ancho
-                input.blur(); // Quitar foco opcionalmente
             }
         }
 
-        function showToast(message) {
+        function showToast(msg) {
             const toast = document.getElementById('toast');
-            toast.innerText = message;
+            toast.innerText = msg;
             toast.classList.add('show');
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 3000);
+            setTimeout(() => toast.classList.remove('show'), 3000);
         }
     </script>
 </body>
