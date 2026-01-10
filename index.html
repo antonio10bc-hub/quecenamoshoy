@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Qué Comemos Hoy - Cute Version</title>
+    <title>Tengo hambre</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,15 +16,13 @@
             --title-pink: #FFC0C0;
             --accent-red: #D64545;   
             
-            /* Colores Comida (Amarillo) */
             --lunch-light: #FAE0A8;
             --lunch-dark: #EAC875;
             
-            /* Colores Cena (Azul/Verde) */
             --dinner-light: #AECebF;
             --dinner-dark: #8FB8A5;
 
-            --text-dark: #5C4B4B; /* Un marrón un poco más suave */
+            --text-dark: #5C4B4B; 
             --text-soft: #9C8A8A;
         }
 
@@ -36,7 +34,10 @@
 
         body {
             background-color: var(--bg-pink);
-            /* Cambio de fuente base a Nunito */
+            /* MEJORA 1: Patrón de topos (Polka Dots) CSS puro */
+            background-image: radial-gradient(rgba(214, 69, 69, 0.15) 2px, transparent 2px);
+            background-size: 30px 30px; /* Tamaño del patrón */
+            
             font-family: 'Nunito', sans-serif;
             color: var(--text-dark);
             min-height: 100vh;
@@ -50,43 +51,47 @@
             background-color: var(--card-cream);
             width: 100%;
             max-width: 900px;
-            border-radius: 30px;
-            padding: 20px;
-            box-shadow: none; 
+            border-radius: 35px; /* Bordes un pelín más curvos */
+            padding: 25px;
+            /* Sombra muy suave para despegarlo del fondo */
+            box-shadow: 0 15px 35px rgba(163, 76, 76, 0.1); 
             display: flex;
             flex-direction: column;
             gap: 20px;
+            position: relative;
         }
 
         /* --- BLOQUE DE TÍTULO --- */
         .title-block {
             background-color: var(--title-pink);
-            border-radius: 20px;
+            border-radius: 25px;
             padding: 35px 20px;
             text-align: center;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
+            border: 4px solid #fff; /* Borde blanco estilo pegatina */
         }
 
         h1 {
-            /* Fuente Fredoka para títulos */
             font-family: 'Fredoka', sans-serif;
-            font-size: 3.2rem;
+            font-size: 3.5rem;
             color: #D15050; 
             font-weight: 600;
-            letter-spacing: 0.5px; /* Un pelín de aire */
             line-height: 1;
             margin-bottom: 8px;
+            /* MEJORA 2: Sombra sólida estilo Pop/Retro */
+            text-shadow: 4px 4px 0px rgba(255, 255, 255, 0.5);
         }
 
         .subtitle {
             font-family: 'Nunito', sans-serif;
             color: var(--text-dark);
             font-size: 1.1rem;
-            opacity: 0.9;
             font-weight: 700;
+            opacity: 0.8;
+            letter-spacing: 0.5px;
         }
 
         /* --- GRID DE TARJETAS --- */
@@ -97,46 +102,51 @@
         }
 
         .action-card {
-            border-radius: 25px; /* Más redondeado */
+            border-radius: 30px;
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            /* CAMBIO: Altura reducida */
             min-height: 220px; 
             cursor: pointer;
-            transition: transform 0.2s ease;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Rebote suave */
+            position: relative;
         }
 
         .action-card:hover {
-            transform: scale(0.98);
+            transform: scale(0.98) translateY(2px);
         }
 
         .action-card:active {
-            transform: scale(0.96);
+            transform: scale(0.95);
         }
 
         .card-top {
-            height: 40%; /* Ajustado proporciones */
+            height: 45%; 
             display: flex;
+            flex-direction: column; /* Para apilar icono y texto */
             align-items: center;
             justify-content: center;
-            padding: 15px;
-            font-family: 'Fredoka', sans-serif; /* Fuente Cute */
-            font-size: 1.3rem;
-            font-weight: 400;
+            padding: 10px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.2rem;
             color: var(--text-dark);
             text-align: center;
-            line-height: 1.1;
+            line-height: 1.2;
+            gap: 5px;
+        }
+        
+        .card-icon {
+            font-size: 1.8rem; /* Emoji grande */
         }
 
         .card-bottom {
-            height: 60%; 
+            height: 55%; 
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 15px;
-            font-family: 'Fredoka', sans-serif; /* Fuente Cute */
-            font-size: 1.8rem;
+            font-family: 'Fredoka', sans-serif; 
+            font-size: 1.6rem;
             color: var(--text-dark);
             text-align: center;
             line-height: 1.1;
@@ -150,26 +160,41 @@
 
         .dish-text {
             opacity: 0;
-            transform: translateY(10px);
-            transition: all 0.4s ease-out;
+            transform: scale(0.5); /* Empieza pequeño */
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
         .dish-text.visible {
             opacity: 1;
-            transform: translateY(0);
+            transform: scale(1); /* Crece con rebote */
         }
 
-        /* --- ESPACIADOR AUMENTADO --- */
+        /* --- ESPACIADOR --- */
         .spacer {
-            /* CAMBIO: Más distancia */
-            height: 100px; 
+            height: 80px; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.3;
+        }
+        
+        /* Decoración en el espacio vacío */
+        .dots-divider {
+            display: flex;
+            gap: 15px;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            background-color: var(--accent-red);
+            border-radius: 50%;
         }
 
         /* --- SECCIÓN DE INPUTS --- */
         .input-section {
-            padding: 25px;
+            padding: 30px;
             background-color: #fff;
-            border-radius: 25px;
-            border: 3px dashed #E0E0E0; /* Borde punteado más grueso */
+            border-radius: 30px;
+            border: 4px dashed #F0E0E0; /* Borde más suave y grueso */
         }
 
         .input-section h2 {
@@ -178,12 +203,13 @@
             font-size: 1.8rem;
             margin-bottom: 30px;
             color: var(--accent-red);
+            text-shadow: 2px 2px 0px #FFE0E0;
         }
 
         .input-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 20px;
+            gap: 25px;
         }
 
         .input-group {
@@ -193,74 +219,82 @@
 
         .input-group label {
             font-family: 'Fredoka', sans-serif;
-            font-weight: 400;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             color: var(--text-soft);
             text-transform: uppercase;
             letter-spacing: 1px;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             text-align: center;
+            font-weight: 600;
         }
 
         .retro-textarea {
             width: 100%;
-            background: var(--card-cream);
-            border: 2px solid #EEE;
+            background: #FAFAFA;
+            border: 3px solid #F0F0F0;
             padding: 15px;
             border-radius: 20px;
-            font-family: 'Fredoka', sans-serif; /* Texto del input también cute */
+            font-family: 'Fredoka', sans-serif;
             font-size: 1.2rem;
             color: var(--text-dark);
             outline: none;
             text-align: center;
             resize: none;
-            overflow: hidden;
             min-height: 60px;
-            transition: border-color 0.3s;
-            line-height: 1.3;
+            transition: all 0.3s ease;
         }
 
+        /* Estado activo más bonito */
         .retro-textarea:focus {
             border-color: var(--accent-red);
-            background-color: #fff;
+            background-color: #FFF;
+            box-shadow: 0 4px 15px rgba(214, 69, 69, 0.1);
+            transform: translateY(-2px);
         }
 
         .input-hint {
             margin-top: 8px;
             font-size: 0.8rem;
             font-weight: 700;
-            color: #bbb;
+            color: var(--accent-red);
             text-align: center;
             opacity: 0;
-            transition: opacity 0.3s;
+            transform: translateY(-5px);
+            transition: all 0.3s;
         }
         
         .retro-textarea:focus + .input-hint {
             opacity: 1;
+            transform: translateY(0);
         }
 
         .toast {
             position: fixed;
             bottom: 30px;
             left: 50%;
-            transform: translateX(-50%) translateY(100px);
+            transform: translateX(-50%) translateY(100px) scale(0.8);
             background-color: var(--text-dark);
             color: white;
-            padding: 12px 24px;
-            border-radius: 30px;
+            padding: 15px 30px;
+            border-radius: 50px;
             z-index: 100;
-            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            font-size: 1rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-size: 1.1rem;
             font-family: 'Fredoka', sans-serif;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
         .toast.show {
-            transform: translateX(-50%) translateY(0);
+            transform: translateX(-50%) translateY(0) scale(1);
         }
 
         @media (max-width: 768px) {
             h1 { font-size: 2.5rem; }
             .selector-grid, .input-grid { grid-template-columns: 1fr; }
             .action-card { min-height: 200px; }
+            .main-container { padding: 15px; }
         }
     </style>
 </head>
@@ -275,46 +309,58 @@
 
         <div class="selector-grid">
             <div class="action-card lunch" onclick="pickLunch()">
-                <div class="card-top">Qué comemos hoy</div>
+                <div class="card-top">
+                    <span class="card-icon">☀️</span>
+                    <span>Qué comemos</span>
+                </div>
                 <div class="card-bottom">
                     <span id="lunchResult" class="dish-text">?</span>
                 </div>
             </div>
 
             <div class="action-card dinner" onclick="pickDinner()">
-                <div class="card-top">Qué cenamos hoy</div>
+                <div class="card-top">
+                    <span class="card-icon">🌙</span>
+                    <span>Qué cenamos</span>
+                </div>
                 <div class="card-bottom">
                     <span id="dinnerResult" class="dish-text">?</span>
                 </div>
             </div>
         </div>
 
-        <div class="spacer"></div>
+        <div class="spacer">
+            <div class="dots-divider">
+                <div class="dot"></div>
+                <div class="dot" style="opacity: 0.6"></div>
+                <div class="dot" style="opacity: 0.3"></div>
+            </div>
+        </div>
 
         <div class="input-section">
-            <h2>Añadir Platos</h2>
+            <h2>✏️ Añadir Platos</h2>
             <div class="input-grid">
                 
                 <div class="input-group">
-                    <label>Nueva Comida</label>
+                    <label>Para Comer</label>
                     <textarea 
                         class="retro-textarea" 
-                        placeholder="Escribe..." 
+                        placeholder="Ej: Paella..." 
                         rows="1"
                         oninput="autoResize(this)"
                         onkeypress="handleEnter(event, this, 'lunch')"></textarea>
-                    <div class="input-hint">Enter para guardar</div>
+                    <div class="input-hint">↵ Enter para guardar</div>
                 </div>
 
                 <div class="input-group">
-                    <label>Nueva Cena</label>
+                    <label>Para Cenar</label>
                     <textarea 
                         class="retro-textarea" 
-                        placeholder="Escribe..." 
+                        placeholder="Ej: Pizza..." 
                         rows="1"
                         oninput="autoResize(this)"
                         onkeypress="handleEnter(event, this, 'dinner')"></textarea>
-                    <div class="input-hint">Enter para guardar</div>
+                    <div class="input-hint">↵ Enter para guardar</div>
                 </div>
 
             </div>
@@ -322,7 +368,9 @@
 
     </div>
 
-    <div id="toast" class="toast">Plato añadido</div>
+    <div id="toast" class="toast">
+        <span>✅</span> <span id="toastMsg">Plato añadido</span>
+    </div>
 
     <script>
         let lunches = ["Pasta Carbonara", "Lentejas", "Ensalada César", "Arroz a la cubana", "Pollo al horno"];
@@ -371,7 +419,8 @@
 
         function showToast(msg) {
             const toast = document.getElementById('toast');
-            toast.innerText = msg;
+            const toastText = document.getElementById('toastMsg');
+            toastText.innerText = msg;
             toast.classList.add('show');
             setTimeout(() => toast.classList.remove('show'), 3000);
         }
